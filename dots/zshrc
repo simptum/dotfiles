@@ -11,6 +11,7 @@ bindkey "^[[A" up-line-or-history
 bindkey "^[[B" down-line-or-history
 bindkey "^[OA" up-line-or-history
 bindkey "^[OB" down-line-or-history
+bindkey '^U' backward-kill-line
 
 #
 unsetopt AUTO_REMOVE_SLASH
@@ -20,6 +21,7 @@ export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$UID/bus
 # ALIASES
 # Git --
 alias gs='git status'
+alias ga='git add'
 alias gl='git log'
 alias cdg='cd $(git rev-parse --show-toplevel)'
 autoload -Uz compinit && compinit
@@ -29,8 +31,9 @@ alias guac="xrandr -s 1920x1200"
 alias vim="nvim"
 alias k='kubectl'
 
-alias hl='cd ~/Homelab/k3s_cluster'
-alias hw='cd ~/Homework'
+alias hl="cd $HOME/Homelab"
+alias hw="cd $HOME/Homework"
+alias dots="cd $HOME/src/dotfiles"
 
 # Tmux --
 alias ta='tmux a'
@@ -93,7 +96,7 @@ lock() {
     bw lock
 }
 
-PATH=$PATH:$HOME/.local/bin
+PATH=$HOME/.local/bin:$PATH
 
 source <(kubectl completion zsh)
 
