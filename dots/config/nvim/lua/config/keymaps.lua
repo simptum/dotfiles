@@ -18,6 +18,20 @@ vim.keymap.set('n', 'K', '<CMD>Man<CR>')
 
 -- Git maps
 vim.keymap.set('n', '<leader>gs', ':Git | only<CR>')
+-- Open file in current buffer
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "fugitive",
+  callback = function()
+    vim.keymap.set("n", "O", function()
+      local line = vim.api.nvim_get_current_line()
+      -- matches "M path", "A path", "R old -> new", etc.
+      local file = line:match("^%a%s+(.+)$")
+      if not file then return end
+      file = file:match("-> (.+)$") or file -- renames: use the new name
+      vim.cmd.edit(vim.fn.fnameescape(vim.fn.FugitiveWorkTree() .. "/" .. file))
+    end, { buffer = true, desc = "Edit worktree file in current window" })
+  end,
+})
 
 -- Telescope maps
 local telescope = require('telescope.builtin')

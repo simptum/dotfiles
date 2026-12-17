@@ -22,7 +22,9 @@ vim() {
     fi
 }
 
-alias ll='ls -lah --color=auto'
+alias ls='ls --color=auto'
+alias ll='ls -la'
+alias lh='ls -lah'
 
 # Git
 alias gs='git status'
@@ -39,7 +41,7 @@ alias tn='tmux new -s'
 # Bash
 alias pd='cd - &> /dev/null'
 # shellcheck disable=SC2139 disable=SC2142
-alias when="w | awk -v user=$(whoami) '$0~ user {print \$4}'"
+alias when="w | awk -v user=$(whoami) '\$0~ user {print \$4}'"
 
 # {{{Aesthetics
 PS1='\[\e[32;1m\]\u@\h\[\e[0m\]:\[\e[34;1m\]\w\[\e[0m\]\$ '
