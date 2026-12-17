@@ -141,6 +141,7 @@ opt.sidescroll = 5
 vim.g.mapleader = " "
 vim.g.localmapleader = " "
 
+vim.api.nvim_set_hl(0, "SpellBad", { underline = true, sp = "Red" })
 vim.opt.spelllang = 'en_us'
 
 require("config.lazy")
